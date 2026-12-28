@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>躺平鸭 · 闭馆以后</title>
+  <meta name="description" content="按下开始，陪一只博物馆里的鸭子歇一会儿。从文博角色到休息计时器，李丹慧的独立交互作品。">
+  <meta name="theme-color" content="#031d1c">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/moongate.png" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="timer.js" defer></script>
+  <script src="duck.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-state="idle">
+<svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8 3.3l12 7.3q2.5 1.4 0 2.8L8 20.7Q6 22 6 19.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.6 7M3 4v6h6"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="listen" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="enter" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="feather" viewBox="0 0 24 24"><path d="m3 21 13-13M6 18l.6-6a5 5 0 0 1 1.6-3l5-5a4.8 4.8 0 1 1 6.8 6.8l-5 5a5 5 0 0 1-3 1.6Z"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+<div class="world">
+  <header>
+    <div class="brand"><img src="assets/mark.svg" alt="" width="40" height="40"><b>躺平鸭</b><span lang="en">TANG PING DUCK</span></div>
+    <nav aria-label="作品与播放设置">
+      <button id="story"><svg><use href="#book"/></svg>设计手记</button>
+      <i></i>
+      <button id="audio" class="icon" aria-label="开启提示音" title="开启提示音" aria-pressed="false"><svg><use href="#muted"/></svg></button>
+      <button id="full" class="icon" aria-label="进入全屏" title="进入全屏"><svg><use href="#enter"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="scene" aria-label="月窗下的躺平鸭">
+      <div class="garden" aria-hidden="true"></div>
+      <div class="glow" aria-hidden="true"></div>
+      <div id="fireflies" aria-hidden="true"></div>
+      <button id="pet" aria-label="摸摸躺平鸭，听一句悄悄话">
+        <canvas id="duck" width="148" height="112" aria-hidden="true"></canvas>
+      </button>
+      <div id="dreams" hidden>
+        <button id="dream" aria-label="点破梦泡，收一句悄悄话"><i></i><i></i>✧</button>
+        <span aria-hidden="true">z</span><span aria-hidden="true">z</span>
+      </div>
+      <div class="speech" id="speech" role="status" hidden></div>
+      <div id="sparkles" aria-hidden="true"></div>
+    </section>
+    <section class="controls" aria-label="休息计时器">
+      <div class="intro">
+        <h1>闭馆以后，<br><em>让世界慢下来。</em></h1>
+        <p id="message" role="status">按下开始，陪它做一个小小的梦。</p>
+      </div>
+      <div id="clock" role="timer" aria-label="剩余 10 秒">
+        <svg id="digits" aria-hidden="true" viewBox="0 0 234 70"></svg>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="bar"><svg><use href="#star"/></svg></div></div>
+      <div id="options" role="group" aria-label="选择休息时长">
+        <button data-seconds="10" aria-pressed="true">10 秒</button>
+        <button data-seconds="60" aria-pressed="false">1 分钟</button>
+        <button data-seconds="600" aria-pressed="false">10 分钟</button>
+        <button id="custom" aria-pressed="false" aria-haspopup="dialog">自定义</button>
+      </div>
+      <div class="actions">
+        <button id="go" class="gold"><svg><use href="#play"/></svg><span>开始休息</span></button>
+        <button id="reset" class="icon" aria-label="重置计时" title="重置计时 (R)"><svg><use href="#restart"/></svg></button>
+      </div>
+      <div class="keys"><kbd>Space</kbd> 开始 / 暂停 <span></span><kbd>R</kbd> 重置</div>
+    </section>
+  </main>
+  <footer><div><svg><use href="#feather"/></svg><span id="hint">轻点躺平鸭，听一句悄悄话</span></div><small>李丹慧 <i></i> 独立交互作品</small></footer>
+</div>
+<dialog id="timeDialog" aria-labelledby="timeTitle">
+  <form id="timeForm">
+    <button class="icon close" type="button" aria-label="关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="timeTitle">想歇多久？</h2>
+    <div class="fields">
+      <label><input inputmode="numeric" name="minutes" type="number" min="0" max="99" step="1" required>分钟</label>
+      <label><input inputmode="numeric" name="seconds" type="number" min="0" max="59" step="1" required>秒</label>
+    </div>
+    <p id="range">最短 1 秒，最长 99 分 59 秒。</p>
+    <button class="gold" type="submit">设定时长</button>
+  </form>
+</dialog>
+<dialog id="notebook" aria-labelledby="bookTitle">
+  <div class="page">
+    <div class="bookhead"><span>躺平鸭　/　设计手记</span><button class="icon close" aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+    <figure><img id="photo" alt=""></figure>
+    <div class="storyCopy" aria-live="polite">
+      <h2 id="bookTitle"></h2><p id="copy"></p>
+    </div>
+    <div class="bookend"><small>设计与创作　李丹慧</small><div class="prevnext"><button class="icon" id="prev" aria-label="上一页"><svg><use href="#arrow"/></svg></button><span id="pageNo"></span><button class="icon" id="next" aria-label="下一页"><svg><use href="#arrow"/></svg></button></div></div>
+  </div>
+</dialog>
+<noscript>请开启 JavaScript 后使用休息计时器。</noscript>
+</body>
+</html>
