@@ -47,7 +47,10 @@ body[data-state=running] .garden{filter:saturate(.92) brightness(.84) hue-rotate
 #fireflies,#sparkles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .fly{position:absolute;background:#f7df8e;border-radius:50%;box-shadow:0 0 9px 2px #ffdb75b5;animation:fly 5s ease-in-out infinite;opacity:0}
 @keyframes fly{30%{opacity:.9}65%{opacity:.5}to{transform:translate(15px,-35px);opacity:0}}
-#dream{position:absolute;left:24%;bottom:43%;width:clamp(42px,9%,76px);aspect-ratio:1;color:#fff1b6;border-radius:50%;border:1px solid #ffffdca6;background:radial-gradient(circle at 33% 26%,#ffffe5ab 3%,transparent 10%),radial-gradient(circle at 70% 90%,#d2fff35c,transparent 57%),#0e433955;box-shadow:inset 1px 1px 6px #bde1d966,0 0 16px #85d9bc3b;animation:drift 3.8s ease-in-out infinite;font-size:22px}
+#dream{position:absolute;left:24%;bottom:43%;width:clamp(44px,9%,76px);aspect-ratio:1;border-radius:50%}
+#dream b{display:grid;place-items:center;position:absolute;inset:0;pointer-events:none;font-weight:400;color:#fff1b6;border-radius:50%;border:1px solid #ffffdca6;background:radial-gradient(circle at 33% 26%,#ffffe5ab 3%,transparent 10%),radial-gradient(circle at 70% 90%,#d2fff35c,transparent 57%),#0e433955;box-shadow:inset 1px 1px 6px #bde1d966,0 0 16px #85d9bc3b;animation:drift 3.8s ease-in-out infinite;font-size:22px}
+#dream.pop b{animation:pop .88s ease-out both}
+@keyframes pop{0%{opacity:1}26%{transform:scale(1.35);opacity:0}27%,65%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
 #dream i{width:32%;height:32%;border:1px solid #edf7bdaa;border-radius:50%;position:absolute;bottom:-45%;right:13%;background:#d4ffec26}
 #dream i+i{width:16%;height:16%;bottom:-70%;right:-10%}
 #dreams span{position:absolute;left:53%;top:51%;font:bold clamp(16px,2vw,29px) Georgia,serif;color:var(--gold);text-shadow:0 2px 3px #1c2827;animation:drift 3s infinite ease-in-out}

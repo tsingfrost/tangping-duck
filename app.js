@@ -159,7 +159,11 @@
     label('full',document.fullscreenElement?'退出全屏':'进入全屏');
   });
   id('pet').onclick=()=>{duckArt.pet();say(fragments[phrase++%fragments.length]);sparks(50,58)};
-  id('dream').onclick=()=>{say(dreams[dreamNo++%dreams.length]);sparks(32,54)};
+  id('dream').onclick=()=>{
+    say(dreams[dreamNo++%dreams.length]);sparks(29,52);
+    id('dream').classList.add('pop');
+    setTimeout(()=>id('dream').classList.remove('pop'),900);
+  };
   for(let i=0;i<19;i++){
     const f=document.createElement('i');
     f.className='fly';f.style.left=(17+(i*29%66))+'%';f.style.top=(22+(i*17%57))+'%';
